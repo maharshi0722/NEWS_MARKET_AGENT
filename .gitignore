@@ -1,0 +1,10 @@
+.env
+.env.local
+.env.*.local
+node_modules/
+frontend/.next/
+frontend/out/
+backend/dist/
+contracts/out/
+contracts/cache/
+contracts/broadcast/
