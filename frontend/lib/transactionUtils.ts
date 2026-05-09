@@ -30,8 +30,11 @@ export function withEIP1559(
   txParams: CallParameters,
   gasParams: GasParams
 ): CallParameters {
+  // Omit gasPrice since it's incompatible with EIP-1559
+  const { gasPrice, ...cleanTxParams } = txParams as any;
+  
   return {
-    ...txParams,
+    ...cleanTxParams,
     maxFeePerGas: gasParams.maxFeePerGas,
     maxPriorityFeePerGas: gasParams.maxPriorityFeePerGas,
     type: "eip1559" as any
