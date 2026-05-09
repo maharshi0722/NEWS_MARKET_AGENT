@@ -43,7 +43,11 @@ async function checkContract() {
     const code = await publicClient.getBytecode({
       address: NEWS_MARKET_AGENT_CONTRACT
     });
-    console.log(`✓ Contract code length: ${code.length / 2} bytes`);
+    if (code) {
+      console.log(`✓ Contract code length: ${code.length / 2} bytes`);
+    } else {
+      console.warn(`⚠ Unable to retrieve contract bytecode`);
+    }
   } catch (err) {
     console.error(`❌ Error checking contract:`, err instanceof Error ? err.message : err);
   }
